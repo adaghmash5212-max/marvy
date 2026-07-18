@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvy Store - Elegant Light Business Card</title>
+    <style>
+         :root {
+            --bg-card: #ffffff;
+            --rose-gold: #b38867;
+            --blush-pink: #fbf5f0;
+            --text-dark: #3a2e2b;
+            --text-muted: #8c7671;
+            --accent-glow: #f5e6dc;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            gap: 40px;
+        }
+        /* حاوية الكارت بالأبعاد القياسية للمطابع */
+        
+        .card {
+            width: 550px;
+            height: 310px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(140, 118, 113, 0.15);
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            color: var(--text-dark);
+            box-sizing: border-box;
+            display: flex;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(179, 136, 103, 0.2);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(140, 118, 113, 0.25);
+        }
+        /* خلفية ناعمة وجذابة */
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 80%);
+            pointer-events: none;
+        }
+        /* --- تصميم الوجه الأمامي (Front) --- */
+        
+        .card-front {
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #ffffff 0%, var(--blush-pink) 100%);
+        }
+        
+        .logo-box {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-icon {
+            font-size: 35px;
+            color: var(--rose-gold);
+            margin-bottom: 5px;
+            animation: gentleFloat 3s infinite ease-in-out;
+        }
+        
+        .logo-text {
+            font-size: 40px;
+            font-weight: 800;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            letter-spacing: 1.5px;
+            background: linear-gradient(45deg, var(--text-dark), var(--rose-gold), var(--text-dark));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-tagline {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            letter-spacing: 5px;
+            font-weight: 600;
+        }
+        
+        .decorative-line {
+            width: 50px;
+            height: 1px;
+            background-color: var(--rose-gold);
+            margin: 12px auto 0 auto;
+            opacity: 0.7;
+        }
+        /* --- تصميم الوجه الخلفي (Back) --- */
+        
+        .card-back {
+            flex-direction: row;
+            padding: 35px;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+        }
+        /* الشريط الجانبي الأنيق */
+        
+        .card-back::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background-color: var(--rose-gold);
+        }
+        
+        .info-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            z-index: 2;
+        }
+        
+        .store-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin: 0 0 4px 0;
+        }
+        
+        .store-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+        
+        .info-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--blush-pink);
+            border: 1px solid rgba(179, 136, 103, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 12px;
+            color: var(--rose-gold);
+            font-size: 13px;
+        }
+        
+        .info-text {
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        /* جانب الـ QR Code الفاتح */
+        
+        .qr-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--blush-pink);
+            border: 1px solid rgba(179, 136, 103, 0.2);
+            padding: 15px;
+            border-radius: 16px;
+            z-index: 2;
+        }
+        
+        .qr-container {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(140, 118, 113, 0.08);
+        }
+        
+        .qr-container img {
+            width: 105px;
+            height: 105px;
+        }
+        
+        .qr-hint {
+            font-size: 11px;
+            color: var(--text-dark);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        /* أنيميشن حركة اللوجو اللطيفة */
+        
+        @keyframes gentleFloat {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-4px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+        /* أدوات تفاعلية للطباعة */
+        
+        .print-btn {
+            background: linear-gradient(135deg, var(--text-dark) 0%, #1e1614 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(58, 46, 43, 0.2);
+            transition: 0.3s;
+        }
+        
+        .print-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(58, 46, 43, 0.3);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .card {
+                box-shadow: none;
+                page-break-inside: avoid;
+                margin-bottom: 30px;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="print-btn" onclick="window.print()">🖨️ حفظ الكارت كـ PDF أو طباعته</button>
+
+    <!-- 1️⃣ الوجه الأمامي للكارت (ألوان فاتحة مبهجة) -->
+    <div class="card card-front">
+        <div class="logo-box">
+            <div class="logo-icon">🌸</div>
+            <div class="logo-text">Marvy Store</div>
+            <div class="logo-tagline">BEAUTY & CARE</div>
+            <div class="decorative-line"></div>
+        </div>
+    </div>
+
+    <!-- 2️⃣ الوجه الخلفي للكارت -->
+    <div class="card card-back">
+        <!-- بيانات التواصل -->
+        <div class="info-side">
+            <div class="store-title">مارفي ستور | Marvy Store</div>
+            <div class="store-sub">أجهزة التصفيف العالمية ومستحضرات العناية الفاخرة</div>
+
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div class="info-text" style="direction: ltr; font-weight: bold;">+20 1500501144</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🌐</div>
+                <div class="info-text" style="font-size: 13px; font-family: monospace;">adaghmash5212-max.github.io/STORE</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">✨</div>
+                <div class="info-text">أفضل الأسعار • ضمان حقيقي • شحن لجميع المحافظات</div>
+            </div>
+        </div>
+
+        <!-- جانب الـ QR Code المتناسق -->
+        <div class="qr-side">
+            <div class="qr-container">
+                <!-- الـ QR يربط مباشرة بلينك موقعكِ المذكور وبألوان متناسقة مع الكارت -->
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://adaghmash5212-max.github.io/STORE/&color=3a2e2b" alt="Store QR Code">
+            </div>
+            <div class="qr-hint">اضبط الكاميرا هنا لزيارة موقعنا 🛒</div>
+        </div>
+    </div>
+
+</body>
+
+</html>
